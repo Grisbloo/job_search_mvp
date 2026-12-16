@@ -1,0 +1,6 @@
+# v0.4 upgrade
+Stop Streamlit and any scheduled sync. Back up the project, especially jobs.sqlite3 and private/. Copy all Python files in this patch into your existing project. No credentials, profile, resume or database files are included. Update Streamlit if necessary: `python -m pip install "streamlit>=1.40"`. Restart: `python -m streamlit run app.py --server.address 127.0.0.1`.
+
+Use Correspondence > Sync all Gmail accounts. The live panel shows mailbox, listing/processing progress, estimated remaining processing time and retry countdown. Cancellation is cooperative: an in-flight API call may finish before stopping. Restart synchronization to skip committed messages. Refresh dashboard tables after completion. Avoid running the CLI scheduler concurrently.
+
+For earlier alerts, select Reprocess existing LinkedIn / Indeed alerts (metadata backfill), then sync. This re-downloads matching board emails and fills missing metadata; it does not validate listing availability or eligibility. Use a high enough limit to include all relevant alerts, since backfill starts from the newest each time. Uncheck for ordinary incremental sync. The parser uses email links and nearby text; opaque tracking links, unfamiliar templates and missing metadata may remain unresolved. No scraping or automatic applications. Test locally with `python -m unittest -q`.

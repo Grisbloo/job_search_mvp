@@ -1,0 +1,5 @@
+private/
+*.sqlite3*
+__pycache__/
+.venv/
+application_queue.csv
