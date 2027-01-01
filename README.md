@@ -40,3 +40,43 @@ In Correspondence, choose 365 days and sync all accounts. Records are isolated b
 For unattended sync, use Windows Task Scheduler with the existing virtual environment Python executable and arguments `jobsearch.py mail-sync --days 30 --limit 2000`, working directory set to the project folder. Set the task to avoid overlapping instances. This command never opens an authorization browser and reports errors per mailbox. Refresh tokens can still be revoked by Google or the user; reconnect in Settings if needed. No schedule is installed automatically. Live two-account authorization, refresh behavior and real-world alert formats require validation on your computer.
 
 The six-tab dashboard includes manual status changes and the existing resume workflow. Job alerts are still review-only; employer workbook import, historical application reconciliation, cross-provider deduplication, direct LinkedIn/Indeed search and Muse dispatch are not implemented in this release.
+
+## Daily run (once-a-day automation)
+
+`daily_run.py` is the unattended entrypoint: scan boards/search feeds,
+score, apply eligibility + already-applied dedupe, generate application
+packets for the top matches, and write `reports/daily-YYYY-MM-DD.md`
+(+ CSV). **Approval mode is on by default — the daily run submits
+nothing.**
+
+```sh
+python daily_run.py                 # scan + score + packets + report (dry-run)
+python daily_run.py --skip-scan     # existing DB only
+python daily_run.py --sample        # demo with sample jobs
+python daily_run.py approve <packet_id>
+python daily_run.py --submit-approved                    # dry-run submit
+python daily_run.py --submit-approved --enable-submissions  # real submit
+```
+
+Rules and applicant data live in `profile.json` (see
+`profile.example.json`): salary ask = $2k above a posted range floor
+($72k default), relocation, experience entries, self-ID. Nothing
+personal is hardcoded; never commit `profile.json`, `private/`, or
+`jobs.sqlite3` (see `.gitignore`).
+
+Schedule it on Windows (daily 08:00, dry-run only):
+
+```powershell
+.\install_daily_task.ps1            # install
+.\install_daily_task.ps1 -Uninstall # remove
+```
+
+Submission is pluggable (`submitter.py`): dry-run (default), packet
+handoff for a human/browser agent, or optional Playwright form-fill for
+Greenhouse/Lever/Ashby (`pip install -r requirements-submit.txt`, then
+`playwright install chromium`). The Playwright submitter fills only
+confidently identified fields, stops on CAPTCHA/MFA/unknown required
+questions, and clicks Submit only for approved packets when
+`--enable-submissions` is passed. No CAPTCHA bypass; respect site terms
+and rate limits — some employers/ATS restrict automated submission, in
+which case use packet mode.

@@ -1,5 +1,7 @@
 private/
-*.sqlite3*
+jobs.sqlite3
+reports/
+packets/
 __pycache__/
+*.pyc
 .venv/
-application_queue.csv

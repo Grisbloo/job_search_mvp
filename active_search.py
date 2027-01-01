@@ -5,7 +5,7 @@ from urllib.request import urlopen
 import jobsearch
 from discovery import safe_url, company_key
 from integrations import current_profile
-DEFAULT={'app_id':'','app_key':'','queries':['junior software engineer','software developer','software test engineer','Python developer','simulation engineer'],'location':'','pages':1,'enabled':True,'providers':['jobicy','himalayas','remotive','hackernews'],'adzuna_enabled':False}
+DEFAULT={'app_id':'','app_key':'','queries':['junior software engineer','software developer','software test engineer','Python developer','simulation engineer'],'location':'','pages':1,'enabled':True,'providers':['jobicy','himalayas','remotive','hackernews','remoteok'],'adzuna_enabled':False}
 def config():
     p=jobsearch.ROOT/'private'/'active_search.json'
     return {**DEFAULT,**(json.loads(p.read_text()) if p.exists() else {})}

@@ -1,0 +1,31 @@
+{
+  "skills": ["Python", "SQL", "Git"],
+  "role_keywords": ["software", "developer", "engineer"],
+  "excluded_titles": ["senior", "principal", "staff", "director", "manager", "intern"],
+  "excluded_locations": [],
+  "rules": {
+    "salary_floor_default": 72000,
+    "salary_above_range_floor": 2000,
+    "relocation_ok": true,
+    "max_applications_per_day": 10,
+    "min_score": 55,
+    "max_experience_years_required": 2
+  },
+  "applicant": {
+    "full_name": "Your Name",
+    "email": "you@example.com",
+    "phone": "",
+    "linkedin": "",
+    "github": "",
+    "portfolio": "",
+    "summary": "One or two sentences about you.",
+    "work_authorization": "Authorized to work in the United States",
+    "needs_sponsorship": false,
+    "clearance": "",
+    "self_id": {}
+  },
+  "experience": [
+    {"title": "Job Title", "organization": "Org", "dates": "Jan 2026 - Present",
+     "summary": "What you did, with numbers."}
+  ]
+}

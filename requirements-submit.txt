@@ -1,0 +1,3 @@
+# Optional: only for PlaywrightSubmitter form-fill. Packet/dry-run modes
+# need none of this. After installing: playwright install chromium
+playwright>=1.44

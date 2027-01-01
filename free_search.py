@@ -7,8 +7,8 @@ from html import unescape
 from discovery import safe_url, company_key, date
 import jobsearch
 from integrations import current_profile
-PROVIDERS=('jobicy','himalayas','remotive','hackernews')
-INTERVAL={'jobicy':21600,'himalayas':21600,'remotive':86400,'hackernews':21600}
+PROVIDERS=('jobicy','himalayas','remotive','hackernews','remoteok')
+INTERVAL={'jobicy':21600,'himalayas':21600,'remotive':86400,'hackernews':21600,'remoteok':21600}
 
 def get(url):
     with urlopen(Request(url,headers={'User-Agent':'PersonalJobSearch/0.12','Accept':'application/json'}),timeout=30) as r:
@@ -26,6 +26,9 @@ def stamp(x):
 def fetch(provider,cfg,getter=get):
     if provider=='jobicy': return getter('https://jobicy.com/api/jobs?count=100&geo=usa')['jobs']
     if provider=='remotive': return getter('https://remotive.com/api/remote-jobs')['jobs']
+    if provider=='remoteok':
+        data=getter('https://remoteok.com/api')
+        return [j for j in data if isinstance(j,dict) and j.get('position')]
     if provider=='himalayas':
         result=[]
         for offset in range(0,20*min(int(cfg['pages']),5),20):
@@ -44,6 +47,8 @@ def normalize(provider,j):
         ident,title,company,loc,url,desc,posted=(j.get(k) for k in ('id','jobTitle','companyName','jobGeo','url','jobDescription','pubDate'))
     elif provider=='himalayas':
         ident,title,company,url,desc,posted=(j.get(k) for k in ('guid','title','companyName','applicationLink','description','pubDate')); loc=', '.join(j.get('locationRestrictions') or []) or 'Remote (restriction unknown)'
+    elif provider=='remoteok':
+        ident,title,company,loc,url,desc,posted=(j.get(k) for k in ('id','position','company','location','url','description','date')); loc=loc or 'Remote'
     elif provider=='remotive':
         ident,title,company,loc,url,desc,posted=(j.get(k) for k in ('id','title','company_name','candidate_required_location','url','description','publication_date'))
     else:

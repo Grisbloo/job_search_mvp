@@ -1,1 +1,112 @@
-{"skills":["Python","C#","SQL","Java","PostgreSQL","Godot","Unity","Git","machine learning","software testing","simulation"],"role_keywords":["software","developer","programmer","simulation","test engineer","computer scientist","automation","data engineer","quality assurance","systems engineer"],"excluded_titles":["senior","principal","staff","director","manager","lead","intern"],"excluded_locations":["California","New York","CA","NY"]}
+{
+  "skills": [
+    "Python",
+    "C#",
+    "SQL",
+    "Java",
+    "PostgreSQL",
+    "Godot",
+    "Unity",
+    "Git",
+    "machine learning",
+    "software testing",
+    "simulation"
+  ],
+  "role_keywords": [
+    "software",
+    "developer",
+    "programmer",
+    "simulation",
+    "test engineer",
+    "computer scientist",
+    "automation",
+    "data engineer",
+    "quality assurance",
+    "systems engineer"
+  ],
+  "excluded_titles": [
+    "senior",
+    "principal",
+    "staff",
+    "director",
+    "manager",
+    "lead",
+    "intern"
+  ],
+  "excluded_locations": [],
+  "rules": {
+    "salary_floor_default": 72000,
+    "salary_above_range_floor": 2000,
+    "relocation_ok": true,
+    "max_applications_per_day": 10,
+    "min_score": 55,
+    "max_experience_years_required": 2
+  },
+  "applicant": {
+    "full_name": "Victor Spinola Runyan",
+    "email": "victor.runyan76@gmail.com",
+    "phone": "817-374-0496",
+    "linkedin": "https://www.linkedin.com/in/victor-runyan/",
+    "github": "https://github.com/Grisbloo",
+    "portfolio": "grisbloo.github.io",
+    "summary": "UT Dallas computer science graduate (Dec 2026) strongest in Python/C#/Java/SQL and Linux CI debugging, with PostgreSQL capstone leadership and ASL/simulation projects.",
+    "work_authorization": "U.S. citizen, authorized to work in the United States",
+    "needs_sponsorship": false,
+    "clearance": "",
+    "self_id": {
+      "gender": "Male",
+      "ethnicity": "Hispanic or Latino",
+      "veteran": "Not a veteran"
+    }
+  },
+  "experience": [
+    {
+      "title": "AI Coding Agent Evaluation Researcher",
+      "organization": "University of Texas at Dallas",
+      "dates": "Nov 2026 - Present",
+      "summary": "Analyzed 22,000+ automated tests across Gemini CLI and Codex in Linux/WSL2; diagnosed 15 environment-dependent CI failures."
+    },
+    {
+      "title": "Assessment Helper Capstone Team Lead",
+      "organization": "UT Dallas Senior Capstone",
+      "dates": "Sep 2026 - Dec 2026",
+      "summary": "Led 6-member team, 161 Jira tasks, PostgreSQL faculty evaluation platform for ~100 faculty; primary client contact."
+    },
+    {
+      "title": "Independent Software Developer - ASL Translator",
+      "organization": "Independent",
+      "dates": "Apr 2026 - Dec 2026",
+      "summary": "Real-time ASL recognition with Python, YOLO, MediaPipe, PyTorch, LSTM over 21 hand landmarks."
+    },
+    {
+      "title": "Independent Software Developer - Radar Tracking Simulator",
+      "organization": "Independent",
+      "dates": "Nov 2026 - Present",
+      "summary": "Godot radar simulator, five modes, motion profiles, noise and estimation filters."
+    },
+    {
+      "title": "Independent Software Developer - OutGunned",
+      "organization": "Independent",
+      "dates": "Jun 2026 - Present",
+      "summary": "Unity/C# vehicle combat simulation, modular vehicle systems and custom physics."
+    },
+    {
+      "title": "Night Stocker",
+      "organization": "Lowe's",
+      "dates": "Summer 2023",
+      "summary": "Night stocking and inventory."
+    },
+    {
+      "title": "Seasonal Crew Member",
+      "organization": "Schlotzsky's",
+      "dates": "Summers 2020 - 2022",
+      "summary": "Seasonal restaurant crew."
+    },
+    {
+      "title": "Lifeguard",
+      "organization": "City of Arlington",
+      "dates": "Summer 2019",
+      "summary": "Lifeguard."
+    }
+  ]
+}
